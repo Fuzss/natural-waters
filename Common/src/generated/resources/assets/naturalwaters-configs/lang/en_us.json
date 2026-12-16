@@ -1,0 +1,17 @@
+{
+  "naturalwaters.configuration.section.naturalwaters.client.toml": "%s Client Settings",
+  "naturalwaters.configuration.section.naturalwaters.client.toml.title": "%s Client Configuration",
+  "naturalwaters.configuration.title": "%s Configuration",
+  "naturalwaters.configuration.water_fog_color": "Water Fog Color",
+  "naturalwaters.configuration.water_fog_color.button": "Edit",
+  "naturalwaters.configuration.water_fog_color.tooltip": "§eOverride biome water fog colors.§r\n§6Default Value: true§r",
+  "naturalwaters.configuration.water_fog_distance": "Water Fog Distance",
+  "naturalwaters.configuration.water_fog_distance.button": "Edit",
+  "naturalwaters.configuration.water_fog_distance.tooltip": "§eOverride biome water fog distance.§r\n§6Default Value: true§r",
+  "naturalwaters.configuration.water_surface_color": "Water Surface Color",
+  "naturalwaters.configuration.water_surface_color.button": "Edit",
+  "naturalwaters.configuration.water_surface_color.tooltip": "§eOverride biome water surface colors.§r\n§6Default Value: true§r\n§eRequires Restart: Game§r",
+  "naturalwaters.configuration.water_surface_opacity": "Water Surface Opacity",
+  "naturalwaters.configuration.water_surface_opacity.button": "Edit",
+  "naturalwaters.configuration.water_surface_opacity.tooltip": "§eRender water blocks with a varying transparency depending on the current biome.§r\n§6Default Value: true§r\n§eRequires Restart: Game§r"
+}
