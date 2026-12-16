@@ -8,6 +8,6 @@ dependencies {
 
 multiloader {
     mixins {
-        clientMixin("EnvironmentAttributeProbeMixin")
+        clientMixin("SpatialAttributeInterpolatorMixin")
     }
 }

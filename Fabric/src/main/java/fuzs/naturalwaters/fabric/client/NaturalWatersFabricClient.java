@@ -38,9 +38,9 @@ public class NaturalWatersFabricClient implements ClientModInitializer {
         ColorResolverRegistry.register(CustomBiomeColors.WATER_COLOR_RESOLVER);
         ColorResolverRegistry.register(CustomBiomeColors.WATER_OPACITY_RESOLVER);
         if (NaturalWaters.CONFIG.get(ClientConfig.class).waterSurfaceOpacity) {
-            FluidRenderingRegistry.register(Fluids.WATER, Fluids.FLOWING_WATER, OPAQUE_WATER_MODEL);
+            FluidRenderingRegistry.register(Fluids.WATER, OPAQUE_WATER_MODEL);
         } else if (NaturalWaters.CONFIG.get(ClientConfig.class).waterSurfaceColor) {
-            FluidRenderingRegistry.register(Fluids.WATER, Fluids.FLOWING_WATER, TRANSPARENT_WATER_MODEL);
+            FluidRenderingRegistry.register(Fluids.WATER, TRANSPARENT_WATER_MODEL);
         }
     }
 }

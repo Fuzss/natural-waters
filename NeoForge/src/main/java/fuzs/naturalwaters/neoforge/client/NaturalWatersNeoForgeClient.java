@@ -58,26 +58,25 @@ public class NaturalWatersNeoForgeClient {
         });
         eventBus.addListener((final RegisterFluidModelsEvent event) -> {
             if (NaturalWaters.CONFIG.get(ClientConfig.class).waterSurfaceOpacity) {
-                registerFluidModel(event, OPAQUE_WATER_MODEL, Fluids.WATER, Fluids.FLOWING_WATER);
+                registerFluidModel(event, OPAQUE_WATER_MODEL, Fluids.WATER);
             } else if (NaturalWaters.CONFIG.get(ClientConfig.class).waterSurfaceColor) {
-                registerFluidModel(event, TRANSPARENT_WATER_MODEL, Fluids.WATER, Fluids.FLOWING_WATER);
+                registerFluidModel(event, TRANSPARENT_WATER_MODEL, Fluids.WATER);
             }
         });
     }
 
     /**
-     * @see RegisterFluidModelsEvent#register(FluidModel.Unbaked, Fluid, Fluid)
+     * @see RegisterFluidModelsEvent#register(Fluid, FluidModel.Unbaked)
      */
-    private static void registerFluidModel(RegisterFluidModelsEvent event, FluidModel.Unbaked model, Fluid stillFluid, Fluid flowingFluid) {
+    private static void registerFluidModel(RegisterFluidModelsEvent event, FluidModel.Unbaked model, Fluid fluid) {
         MaterialBaker materials = RegisterFluidModelsEventNeoForgeAccessor.class.cast(event)
                 .naturalwaters$getMaterials();
-        FluidModel baked = model.bake(materials, stillFluid::toString);
-        registerFluidModel(event, stillFluid, baked);
-        registerFluidModel(event, flowingFluid, baked);
+        FluidModel baked = model.bake(materials, fluid::toString);
+        registerFluidModel(event, fluid, baked);
     }
 
     /**
-     * @see RegisterFluidModelsEvent#register(FluidModel.Unbaked, Fluid)
+     * @see RegisterFluidModelsEvent#register(Fluid, FluidModel.Unbaked)
      */
     private static void registerFluidModel(RegisterFluidModelsEvent event, Fluid fluid, FluidModel model) {
         Map<Fluid, FluidModel> models = RegisterFluidModelsEventNeoForgeAccessor.class.cast(event)

@@ -16,16 +16,15 @@ import java.util.concurrent.CompletableFuture;
 public class ModBiomeClientInfoProvider extends JsonCodecProvider<BiomeClientInfo> {
 
     public ModBiomeClientInfoProvider(DataProviderContext context) {
-        this(context.getModId(), context.getPackOutput(), context.getRegistries());
+        this(context.getPackOutput(), context.getRegistries());
     }
 
-    public ModBiomeClientInfoProvider(String modId, PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+    public ModBiomeClientInfoProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(packOutput,
                 PackOutput.Target.RESOURCE_PACK,
                 ClientBiomeManager.ASSET_DIRECTORY,
                 BiomeClientInfo.CODEC,
-                lookupProvider,
-                modId);
+                lookupProvider);
     }
 
     @Override
